@@ -1,9 +1,10 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
-import { SignOutButton, useUser } from '@clerk/nextjs';
+import { currentUser } from '@clerk/nextjs/server';
+import { SignOutButton } from '@clerk/nextjs';
 
-export default function Navbar() {
-  const { user } = useUser();
+export default async function Navbar() {
+  const user = await currentUser();
 
   function getInitials(name?: string | null) {
     if (!name) return '?';
@@ -19,19 +20,19 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="border-b bg-white">
+    <nav className="border-b px-6 py-4 bg-white">
       <div className="flex items-center justify-between w-full">
         <Link href="/" className="text-lg font-bold">
           QuickNote
         </Link>
-        <div className="flex items-center justify-center gap-2">
-          <Avatar>
-            <AvatarImage src={user?.imageUrl} />
-            <AvatarFallback>{getInitials(user?.fullName)}</AvatarFallback>
-          </Avatar>
-          <p>{user?.fullName}</p>
-          {/* <Button variant="outline">Sign Out</Button>
-           */}
+        <div className="flex items-center justify-center gap-8">
+          <div className="flex items-center justify-center gap-2">
+            <Avatar className="size-6">
+              <AvatarImage src={user?.imageUrl} />
+              <AvatarFallback>{getInitials(user?.fullName)}</AvatarFallback>
+            </Avatar>
+            <p>{user?.fullName}</p>
+          </div>
           <SignOutButton />
         </div>
       </div>

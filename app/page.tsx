@@ -1,20 +1,14 @@
-'use client';
-
 import { Button } from '@/components/ui/button';
-import { SignInButton } from '@clerk/clerk-react';
-import { useUser } from '@clerk/nextjs';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { currentUser } from '@clerk/nextjs/server';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
-  const { isSignedIn } = useUser();
+export default async function Home() {
+  const user = await currentUser();
 
-  const router = useRouter();
-  useEffect(() => {
-    if (isSignedIn) {
-      router.push('/notes');
-    }
-  }, [isSignedIn, router]);
+  if (user) {
+    redirect('/notes');
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center px-6 -mt-20">
@@ -31,9 +25,9 @@ export default function Home() {
           QuickNote helps you write, organize, and find your thoughts instantly — without
           distractions.
         </p>
-        <SignInButton mode="modal" fallbackRedirectUrl="/notes">
+        <Link href={'/sign-in'}>
           <Button size="lg">Get Started</Button>
-        </SignInButton>
+        </Link>
       </div>
     </main>
   );
