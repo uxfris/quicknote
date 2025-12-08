@@ -5,15 +5,15 @@ A modern, full-stack note-taking application built with Next.js 16, featuring us
 ## 📸 Screenshots
 
 ```carousel
-![Landing Page](quicknote-chi.vercel.app/screenshots/screenshot-landing.png)
+![Landing Page](https://quicknote-chi.vercel.app/screenshots/screenshot-landing.png)
 <!-- slide -->
-![Sign In](quicknote-chi.vercel.app/screenshots/screenshot-signin.png)
+![Sign In](https://quicknote-chi.vercel.app/screenshots/screenshot-signin.png)
 <!-- slide -->
-![Dashboard](quicknote-chi.vercel.app/screenshots/screenshot-dashboard.png)
+![Dashboard](https://quicknote-chi.vercel.app/screenshots/screenshot-dashboard.png)
 <!-- slide -->
-![Edit Note](quicknote-chi.vercel.app/screenshots/screenshot-edit.png)
+![Edit Note](https://quicknote-chi.vercel.app/screenshots/screenshot-edit.png)
 <!-- slide -->
-![Delete Confirmation](quicknote-chi.vercel.app/screenshots/screenshot-delete.png)
+![Delete Confirmation](https://quicknote-chi.vercel.app/screenshots/screenshot-delete.png)
 ```
 
 ## ✨ Features
