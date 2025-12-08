@@ -1,8 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickNote
 
-## Getting Started
+A modern, full-stack note-taking application built with Next.js 16, featuring user authentication, real-time updates, and a beautiful UI.
 
-First, run the development server:
+## ✨ Features
+
+- **User Authentication** - Secure authentication powered by Clerk
+- **Note Management** - Create, read, update, and delete notes
+- **Rich Text Support** - Full markdown and rich text editing capabilities
+- **Responsive Design** - Beautiful UI that works on all devices
+- **Dark Mode** - Built-in theme switching with next-themes
+- **Database Persistence** - PostgreSQL database with Prisma ORM
+- **Type Safety** - Full TypeScript support throughout the application
+- **Form Validation** - Robust form handling with React Hook Form and Zod
+
+## 🚀 Tech Stack
+
+### Frontend
+
+- **Framework:** [Next.js 16](https://nextjs.org/) with App Router
+- **UI Components:** [Radix UI](https://www.radix-ui.com/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Theme:** [next-themes](https://github.com/pacocoursey/next-themes)
+- **Notifications:** [Sonner](https://sonner.emilkowal.ski/)
+
+### Backend
+
+- **Database:** PostgreSQL
+- **ORM:** [Prisma](https://www.prisma.io/)
+- **Authentication:** [Clerk](https://clerk.com/)
+- **Validation:** [Zod](https://zod.dev/)
+- **Forms:** [React Hook Form](https://react-hook-form.com/)
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- Node.js 20.x or higher
+- npm, yarn, pnpm, or bun
+- PostgreSQL database
+- Clerk account for authentication
+
+## 🛠️ Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <your-repo-url>
+   cd quicknote
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   # or
+   bun install
+   ```
+
+3. **Set up environment variables**
+
+   Create a `.env.local` file in the root directory with the following variables:
+
+   ```env
+   # Database
+   DATABASE_URL="postgresql://user:password@localhost:5432/quicknote"
+
+   # Clerk Authentication
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+   CLERK_SECRET_KEY=your_clerk_secret_key
+   ```
+
+4. **Set up the database**
+
+   ```bash
+   # Generate Prisma Client
+   npx prisma generate
+
+   # Run database migrations
+   npx prisma db push
+
+   # (Optional) Open Prisma Studio to view your data
+   npx prisma studio
+   ```
+
+## 🚀 Getting Started
+
+Run the development server:
 
 ```bash
 npm run dev
@@ -14,23 +102,64 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+quicknote/
+├── app/                    # Next.js App Router
+│   ├── (dashboard)/       # Dashboard routes
+│   ├── actions/           # Server actions
+│   ├── sign-in/          # Authentication pages
+│   └── layout.tsx        # Root layout
+├── components/            # React components
+├── lib/                  # Utility functions
+├── prisma/               # Database schema and migrations
+│   └── schema.prisma     # Prisma schema
+├── public/               # Static assets
+└── package.json          # Dependencies
+```
 
-## Learn More
+## 🗄️ Database Schema
 
-To learn more about Next.js, take a look at the following resources:
+The application uses two main models:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **User** - Stores user information (synced with Clerk)
+- **Note** - Stores note data with user relationships
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See `prisma/schema.prisma` for the complete schema.
 
-## Deploy on Vercel
+## 🔧 Available Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌐 Deployment
+
+### Deploy to Vercel
+
+The easiest way to deploy QuickNote is using the [Vercel Platform](https://vercel.com):
+
+1. Push your code to a Git repository (GitHub, GitLab, or Bitbucket)
+2. Import your repository to Vercel
+3. Configure your environment variables
+4. Deploy!
+
+Make sure to add all required environment variables in your Vercel project settings.
+
+For more details, check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying).
+
+## 📝 License
+
+This project is private and not licensed for public use.
+
+## 🤝 Contributing
+
+This is a personal project. If you'd like to contribute, please reach out to the repository owner.
+
+---
+
+Built with ❤️ using Next.js and modern web technologies.
