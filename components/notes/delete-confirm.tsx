@@ -24,10 +24,14 @@ export function DeleteConfirm({ id }: { id: string }) {
 
   async function handleDelete() {
     setIsLoading(true);
-    await deleteNote(id);
-    toast.success('Note deleted');
-    router.push('/notes');
-    setIsLoading(false);
+    const res = await deleteNote(id);
+    if (res?.success) {
+      toast.success(res.message);
+      router.push('/notes');
+      setIsLoading(false);
+    } else {
+      toast.error(res?.message);
+    }
   }
   return (
     <AlertDialog>

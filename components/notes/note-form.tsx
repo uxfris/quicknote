@@ -4,8 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-const MAX_CHARS = 2000;
-
 import {
   Form,
   FormControl,
@@ -18,20 +16,15 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { createNote } from '@/app/actions/note-action';
 import { SubmitButton } from './submit-button';
+import { useActionState, useEffect } from 'react';
+import { toast } from 'sonner';
+import { formSchema } from '@/lib/note-schema';
+import { MAX_CHARS } from '@/lib/constants';
 
-const formSchema = z.object({
-  title: z.string().min(2, {
-    message: 'Title must be at least 2 characters.',
-  }),
-  content: z
-    .string()
-    .min(2, {
-      message: 'Title must be at least 2 characters.',
-    })
-    .max(MAX_CHARS),
-});
+const initialState = { success: false, message: '' };
 
 export function NoteForm() {
+  const [state, formAction] = useActionState(createNote, initialState);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -40,9 +33,15 @@ export function NoteForm() {
     },
   });
 
+  useEffect(() => {
+    if (!state.success && state.message) {
+      toast.error(state.message);
+    }
+  }, [state]);
+
   return (
     <Form {...form}>
-      <form action={createNote} className="space-y-8">
+      <form action={formAction} className="space-y-8">
         <FormField
           control={form.control}
           name="title"

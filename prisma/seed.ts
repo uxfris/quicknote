@@ -19,8 +19,8 @@ async function main() {
   const user = await prisma.user.create({
     data: {
       id: 'user_36VYWlTXsmasB2tn6VdyYpmASZi',
-      email: 'john@example.com',
-      name: 'John Doe',
+      email: 'fris@el.com',
+      name: 'Fris El',
     },
   });
 

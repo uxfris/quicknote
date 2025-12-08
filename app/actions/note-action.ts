@@ -4,10 +4,11 @@ import prisma from '@/lib/prisma';
 import { auth } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { success } from 'zod';
 
-type FormActionState = {
-  success: boolean;
-  message: string;
+type State = {
+  success?: boolean;
+  message?: string;
 };
 
 export async function getNotes() {
@@ -22,7 +23,7 @@ export async function getNotes() {
   return notes;
 }
 
-export async function createNote(formData: FormData) {
+export async function createNote(prev: State, formData: FormData): Promise<State> {
   const { userId } = await auth();
   if (!userId) {
     redirect('/sign-in');
@@ -32,7 +33,10 @@ export async function createNote(formData: FormData) {
   const content = formData.get('content') as string;
 
   if (!title || title.trim().length === 0) {
-    throw new Error('Title is required');
+    return {
+      success: false,
+      message: 'Title is required',
+    };
   }
   await prisma.note.create({
     data: {
@@ -41,6 +45,7 @@ export async function createNote(formData: FormData) {
       userId,
     },
   });
+
   revalidatePath('/notes');
   redirect('/notes');
 }
@@ -59,7 +64,7 @@ export async function getDetailNote(id: string) {
   return note;
 }
 
-export async function updateNote(id: string, formData: FormData) {
+export async function updateNote(id: string, prev: State, formData: FormData): Promise<State> {
   const { userId } = await auth();
   if (!userId) {
     redirect('/sign-in');
@@ -72,7 +77,10 @@ export async function updateNote(id: string, formData: FormData) {
   });
 
   if (!note || note.userId != userId) {
-    throw new Error('Note not found');
+    return {
+      success: false,
+      message: 'Note not found',
+    };
   }
 
   await prisma.note.update({
@@ -100,7 +108,10 @@ export async function deleteNote(id: string) {
   });
 
   if (!note || note.userId != userId) {
-    throw new Error('Note not found');
+    return {
+      success: false,
+      message: 'Note not found',
+    };
   }
 
   await prisma.note.delete({
@@ -108,4 +119,8 @@ export async function deleteNote(id: string) {
   });
 
   revalidatePath('/notes');
+  return {
+    success: true,
+    message: 'Note deleted',
+  };
 }

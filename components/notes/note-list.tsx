@@ -1,10 +1,9 @@
 import { getNotes } from '@/app/actions/note-action';
 import { Button } from '@/components/ui/button';
-import { formatDate, sleep } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 import Link from 'next/link';
 
 export default async function NoteList() {
-  await sleep(2000);
   const notes = await getNotes();
   if (notes.length === 0) {
     return (
