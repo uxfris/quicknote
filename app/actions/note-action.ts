@@ -1,7 +1,7 @@
 'use server';
 
 import prisma from '@/lib/prisma';
-import { auth } from '@clerk/nextjs/server';
+import { auth, clerkClient } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { Note } from '@prisma/client';
@@ -38,6 +38,25 @@ export async function createNote(prev: State, formData: FormData): Promise<State
       message: 'Title is required',
     };
   }
+
+  // Ensure user exists in database before creating note
+  const client = await clerkClient();
+  const clerkUser = await client.users.getUser(userId);
+
+  await prisma.user.upsert({
+    where: { id: userId },
+    update: {},
+    create: {
+      id: userId,
+      email: clerkUser.emailAddresses[0]?.emailAddress || '',
+      name:
+        clerkUser.firstName && clerkUser.lastName
+          ? `${clerkUser.firstName} ${clerkUser.lastName}`
+          : clerkUser.firstName || clerkUser.lastName || null,
+      imageUrl: clerkUser.imageUrl || null,
+    },
+  });
+
   await prisma.note.create({
     data: {
       title,
