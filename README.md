@@ -4,6 +4,8 @@ A modern, full-stack note-taking application built with Next.js 16, featuring us
 
 ## 📸 Screenshots
 
+![Landing Page](https://quicknote-chi.vercel.app/screenshots/screenshot-landing.png)
+
 ```carousel
 ![Landing Page](https://quicknote-chi.vercel.app/screenshots/screenshot-landing.png)
 <!-- slide -->
