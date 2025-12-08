@@ -9,7 +9,7 @@ export function SubmitButton() {
     <div className="flex items-center gap-4">
       <Button type="submit">
         {pending && <Spinner />}
-        Submit
+        {pending ? 'Saving...' : 'Save Note'}
       </Button>
       <Link href={'/notes'}>
         <Button variant="ghost">Cancel</Button>

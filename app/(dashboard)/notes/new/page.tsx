@@ -1,4 +1,4 @@
-import { NoteForm } from '@/components/notes/notes-form';
+import { NoteForm } from '@/components/notes/note-form';
 
 export default function NewNote() {
   return (

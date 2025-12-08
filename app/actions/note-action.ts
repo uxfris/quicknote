@@ -58,3 +58,54 @@ export async function getDetailNote(id: string) {
   });
   return note;
 }
+
+export async function updateNote(id: string, formData: FormData) {
+  const { userId } = await auth();
+  if (!userId) {
+    redirect('/sign-in');
+  }
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+
+  const note = await prisma.note.findUnique({
+    where: { id: id },
+  });
+
+  if (!note || note.userId != userId) {
+    throw new Error('Note not found');
+  }
+
+  await prisma.note.update({
+    where: {
+      id: id,
+    },
+    data: {
+      title: title.trim(),
+      content: content?.trim() || null,
+    },
+  });
+  revalidatePath('/notes');
+  revalidatePath(`/notes/${id}`);
+  redirect(`/notes/${id}`);
+}
+
+export async function deleteNote(id: string) {
+  const { userId } = await auth();
+  if (!userId) {
+    redirect('/log-in');
+  }
+
+  const note = await prisma.note.findUnique({
+    where: { id: id },
+  });
+
+  if (!note || note.userId != userId) {
+    throw new Error('Note not found');
+  }
+
+  await prisma.note.delete({
+    where: { id: id },
+  });
+
+  revalidatePath('/notes');
+}

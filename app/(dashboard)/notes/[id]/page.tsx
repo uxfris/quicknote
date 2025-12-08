@@ -1,14 +1,15 @@
 import { getDetailNote } from '@/app/actions/note-action';
+import { DeleteConfirm } from '@/components/notes/delete-confirm';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
 export default async function DetailNote({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const note = await getDetailNote(id);
 
   if (!note) {
-    redirect(notFound());
+    notFound();
   }
   return (
     <div className="space-y-6">
@@ -20,7 +21,7 @@ export default async function DetailNote({ params }: { params: Promise<{ id: str
         <Link href={`/notes/${id}/edit`}>
           <Button>Edit</Button>
         </Link>
-        <Button variant="ghost">Delete</Button>
+        <DeleteConfirm id={id} />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
-import NoteList from '@/components/notes/notes-list';
-import NotesSkeleton from '@/components/notes/notes-skeleton';
+import NoteList from '@/components/notes/note-list';
+import NotesSkeleton from '@/components/notes/note-skeleton';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Suspense } from 'react';
