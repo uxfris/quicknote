@@ -2,6 +2,20 @@
 
 A modern, full-stack note-taking application built with Next.js 16, featuring user authentication, real-time updates, and a beautiful UI.
 
+## 📸 Screenshots
+
+```carousel
+![Landing Page](quicknote-chi.vercel.app/screenshots/screenshot-landing.png)
+<!-- slide -->
+![Sign In](quicknote-chi.vercel.app/screenshots/screenshot-signin.png)
+<!-- slide -->
+![Dashboard](quicknote-chi.vercel.app/screenshots/screenshot-dashboard.png)
+<!-- slide -->
+![Edit Note](quicknote-chi.vercel.app/screenshots/screenshot-edit.png)
+<!-- slide -->
+![Delete Confirmation](quicknote-chi.vercel.app/screenshots/screenshot-delete.png)
+```
+
 ## ✨ Features
 
 - **User Authentication** - Secure authentication powered by Clerk
