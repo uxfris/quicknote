@@ -4,14 +4,14 @@ import prisma from '@/lib/prisma';
 import { auth } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { success } from 'zod';
+import { Note } from '@prisma/client';
 
 type State = {
   success?: boolean;
   message?: string;
 };
 
-export async function getNotes() {
+export async function getNotes(): Promise<Note[]> {
   const { userId } = await auth();
   if (!userId) {
     redirect('/sign-in');
