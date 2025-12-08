@@ -7,8 +7,8 @@ export default async function NoteList() {
   const notes = await getNotes();
   if (notes.length === 0) {
     return (
-      <div>
-        <h3>It's a little quiet here…</h3>
+      <div className="flex flex-col items-center justify-center gap-4 min-h-64">
+        <h3 className="font-bold text-xl">It's a little quiet here…</h3>
         <p>Your notes will show up here once you start writing.</p>
         <Button>Write a note</Button>
       </div>
