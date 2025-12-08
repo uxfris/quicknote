@@ -1,8 +1,16 @@
+'use server';
+
 import prisma from '@/lib/prisma';
-import { auth, currentUser } from '@clerk/nextjs/server';
+import { auth } from '@clerk/nextjs/server';
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-export default async function getNotes() {
+type FormActionState = {
+  success: boolean;
+  message: string;
+};
+
+export async function getNotes() {
   const { userId } = await auth();
   if (!userId) {
     redirect('/sign-in');
@@ -12,4 +20,41 @@ export default async function getNotes() {
     orderBy: { updatedAt: 'desc' },
   });
   return notes;
+}
+
+export async function createNote(formData: FormData) {
+  const { userId } = await auth();
+  if (!userId) {
+    redirect('/sign-in');
+  }
+
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+
+  if (!title || title.trim().length === 0) {
+    throw new Error('Title is required');
+  }
+  await prisma.note.create({
+    data: {
+      title,
+      content,
+      userId,
+    },
+  });
+  revalidatePath('/notes');
+  redirect('/notes');
+}
+
+export async function getDetailNote(id: string) {
+  const { userId } = await auth();
+  if (!userId) {
+    redirect('/sign-in');
+  }
+  const note = await prisma.note.findUnique({
+    where: {
+      id: id,
+      userId: userId,
+    },
+  });
+  return note;
 }

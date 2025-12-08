@@ -1,4 +1,4 @@
-import getNotes from '@/app/actions/note-action';
+import { getNotes } from '@/app/actions/note-action';
 import { Button } from '@/components/ui/button';
 import { formatDate, sleep } from '@/lib/utils';
 import Link from 'next/link';
@@ -21,7 +21,7 @@ export default async function NoteList() {
         <Link
           href={`/notes/${note.id}`}
           key={note.id}
-          className="flex flex-col justify-between px-5 py-3 bg-white rounded-lg shadow-lg"
+          className="flex flex-col justify-between px-5 py-3 bg-white rounded-lg shadow-sm hover:shadow-lg cursor-pointer"
         >
           <h4 className="font-semibold mb-4">{note.title}</h4>
           <p className="mb-4 text-md text-muted-foreground truncate">{note.content}</p>

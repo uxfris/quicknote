@@ -6,19 +6,18 @@ import { z } from 'zod';
 
 const MAX_CHARS = 2000;
 
-import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { createNote } from '@/app/actions/note-action';
+import { SubmitButton } from './submit-button';
 
 const formSchema = z.object({
   title: z.string().min(2, {
@@ -41,13 +40,9 @@ export function NoteForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-  }
-
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form action={createNote} className="space-y-8">
         <FormField
           control={form.control}
           name="title"
@@ -88,12 +83,7 @@ export function NoteForm() {
             );
           }}
         />
-        <div className="flex items-center gap-4">
-          <Button type="submit">Submit</Button>
-          <Link href={'/notes'}>
-            <Button variant="ghost">Cancel</Button>
-          </Link>
-        </div>
+        <SubmitButton />
       </form>
     </Form>
   );
